@@ -129,4 +129,10 @@ sudo docker-compose up -d
 docker exec -it domserver cat /opt/domjudge/domserver/etc/initial_admin_password.secret
 ```
 
+确定 DomJudge 可以正常使用后，我们创建系统服务以设置开机启动
+
+```bash
+sudo systemctl enable docker-compose@domjudge.service
+```
+
 至此，DomJudge系统已经部署完成
