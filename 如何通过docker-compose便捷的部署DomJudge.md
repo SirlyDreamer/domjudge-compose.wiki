@@ -126,7 +126,7 @@ sudo docker-compose up -d
 密码需要通过命令行获取
 
 ```bash
-docker exec -it domserver cat /opt/domjudge/domserver/etc/initial_admin_password.secret
+sudo docker exec -it domserver cat /opt/domjudge/domserver/etc/initial_admin_password.secret
 ```
 
 确定 DomJudge 可以正常使用后，我们创建系统服务以设置开机启动
