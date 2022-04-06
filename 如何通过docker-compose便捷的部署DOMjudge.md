@@ -1,6 +1,6 @@
 # 0.	系统准备
 
-+ **注意：DomJudge 评测系统不支持 Windows 操作系统，请在 Linux 操作系统上部署**
++ **注意：DOMjudge 评测系统不支持 Windows 操作系统，请在 Linux 操作系统上部署**
 
 
 
@@ -70,7 +70,7 @@ sudo systemctl daemon-reload
 
 至此准备工作已经完成
 
-# 2.	部署 DomJudge
+# 2.	部署 DOMjudge
 
 ## （1）clone 本仓库到 `/etc/docker-compose/` 文件夹
 
@@ -79,19 +79,19 @@ cd /etc/docker-compose/
 sudo git clone https://github.com/SirlyDreamer/domjudge-compose.git domjudge
 ```
 
-## （2）初始化 DomJudge 系统和数据库
+## （2）初始化 DOMjudge 系统和数据库
 
 **[必须]**首先修改用于设置数据库密钥的配置文件 `database.secret`
 
 生成两个强密码，替换 `<GENERATE A STRONG PASSWORD>` 的内容
 
-然后只运行数据库和后端系统，以获取判题机 JudgeHost 的密钥
+然后只运行数据库和后端系统，以获取判题机 judgehost 的密钥
 
 ```
 sudo docker-compose up -d dj-mariadb domserver
 ```
 
-获取 JudgeHost 的密钥
+获取 judgehost 的密钥
 
 ```bash
 sudo docker exec -it domserver cat /opt/domjudge/domserver/etc/restapi.secret
@@ -119,7 +119,7 @@ sudo docker exec -it domserver cat /opt/domjudge/domserver/etc/restapi.secret
 sudo docker-compose up -d
 ```
 
-浏览器输入部署机器的 IP 地址即可访问 DomJudge
+浏览器输入部署机器的 IP 地址即可访问 DOMjudge
 
 管理员账户：admin
 
@@ -129,10 +129,10 @@ sudo docker-compose up -d
 sudo docker exec -it domserver cat /opt/domjudge/domserver/etc/initial_admin_password.secret
 ```
 
-确定 DomJudge 可以正常使用后，我们创建系统服务以设置开机启动
+确定 DOMjudge 可以正常使用后，我们创建系统服务以设置开机启动
 
 ```bash
 sudo systemctl enable docker-compose@domjudge.service
 ```
 
-至此，DomJudge系统已经部署完成
+至此，DOMjudge系统已经部署完成
