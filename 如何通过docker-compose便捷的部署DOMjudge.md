@@ -103,13 +103,16 @@ sudo docker exec -it domserver cat /opt/domjudge/domserver/etc/restapi.secret
 
 系统默认会创建四个判题机，请根据需要设置判题机的个数，最好不要超过CPU的核心数量
 
-修改 `docker-compose.yml` 中 judgehost 服务的 scale 值，即可指定判题机个数
+修改 `docker-compose.yml` 中 judgehost 服务中 deploy 项的 replicas 值，即可指定判题机个数
 
 ```yaml
 ...
   judgehost:
   ...
-  	scale : 4  # Change this
+      deploy:
+          ...
+          replicas: 4 # CHANGE THIS
+          ...
 ...
 ```
 
