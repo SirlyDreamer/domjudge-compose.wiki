@@ -36,7 +36,7 @@ https://docs.docker.com/engine/install/
 
 https://docs.docker.com/compose/install/
 
-接下来，我们在 `/etc/docker-compose/` 目录下安装 docker-compose 项目，之后在此文件夹里的 docker-compose 项目都可以通过系统服务来进行管理
+接下来，我们在 `/etc/docker-compose/` 目录下设置 docker-compose 项目，使得之后在此文件夹里的 docker-compose 项目都可以通过系统服务来进行管理
 
 ```bash
 sudo mkdir -p /etc/docker-compose
@@ -48,7 +48,7 @@ sudo mkdir -p /etc/docker-compose
 
 ```
 [Unit]
-Description=docker-compose daemon for %i service
+Description=%i service deployed with docker compose
 Requires=docker.service
 After=docker.service
 
@@ -56,7 +56,7 @@ After=docker.service
 user=root
 Type=simple
 WorkingDirectory=/etc/docker-compose/%i
-ExecStart=/usr/local/bin/docker-compose up --remove-orphans
+ExecStart=/usr/local/bin/docker compose up --remove-orphans
 
 [Install]
 WantedBy=multi-user.target
@@ -88,7 +88,7 @@ sudo git clone https://github.com/SirlyDreamer/domjudge-compose.git domjudge
 然后只运行数据库和后端系统，以获取判题机 judgehost 的密钥
 
 ```
-sudo docker-compose up -d dj-mariadb domserver
+sudo docker compose up -d dj-mariadb domserver
 ```
 
 获取 judgehost 的密钥
@@ -119,7 +119,7 @@ sudo docker exec -it domserver cat /opt/domjudge/domserver/etc/restapi.secret
 然后运行指令启动所有服务
 
 ```bash
-sudo docker-compose up -d
+sudo docker compose up -d
 ```
 
 浏览器输入部署机器的 IP 地址即可访问 DOMjudge
